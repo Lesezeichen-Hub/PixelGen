@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelGen</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./demo.js" defer></script>
+  <script src="./pixelgen.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span>PixelGen</div>
+      <a id="hub-link" href="/" hidden>← Lesezeichen-Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Pixelstudio<span>.</span></h1>
+      <p>Verwandle deine Bilder in Pixelkunst im Look klassischer Point-and-Click-Adventures.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">Vorschau</h2>
+          <button type="button" class="quiet" id="demo-button" hidden>Beispiel laden</button>
+        </div>
+        <div class="previews">
+          <figure>
+            <figcaption><span>Original</span><span class="dimensions" id="source-size"></span></figcaption>
+            <div class="stage"><canvas id="source-preview" role="img" aria-label="Originalbild"></canvas></div>
+          </figure>
+          <figure class="result">
+            <figcaption><span><i aria-hidden="true"></i>Pixelbild</span><span class="dimensions" id="pixel-size"></span></figcaption>
+            <div class="stage"><canvas id="pixel-preview" role="img" aria-label="Umgewandeltes Pixelbild"></canvas></div>
+          </figure>
+        </div>
+        <button class="dropzone" type="button" id="dropzone">
+          <span class="upload-mark" aria-hidden="true">↑</span>
+          <span><strong>Bild auswählen</strong><small>oder eine Bilddatei hierher ziehen</small></span>
+        </button>
+        <input id="file" type="file" accept="image/*" hidden>
+        <p id="file-status" class="file-status" role="status">Beispielmotiv · Hafen in der Abenddämmerung</p>
+      </section>
+
+      <aside class="panel controls" aria-labelledby="settings-title">
+        <div class="panel-heading"><h2 id="settings-title">Einstellungen</h2></div>
+        <div class="control">
+          <div class="control-title">
+            <label for="resolution">Pixelraster</label>
+            <output id="resolution-value" for="resolution">144 px</output>
+          </div>
+          <input id="resolution" type="range" min="16" max="320" step="1" value="144" aria-describedby="resolution-help">
+          <small id="resolution-help">Pixel auf der längsten Seite</small>
+        </div>
+        <div class="control">
+          <label for="palette">Farbpalette</label>
+          <select id="palette">
+            <option value="island">Insel bei Nacht</option>
+            <option value="sunset">Goldene Stunde</option>
+            <option value="lagoon">Türkise Lagune</option>
+            <option value="original">Originalfarben</option>
+          </select>
+          <div id="swatches" class="swatches" aria-hidden="true"></div>
+        </div>
+        <div class="control">
+          <div class="control-title">
+            <label for="dither">Dithering</label>
+            <output id="dither-value" for="dither">30 %</output>
+          </div>
+          <input id="dither" type="range" min="0" max="100" step="5" value="30">
+        </div>
+
+        <div class="export">
+          <h2>Export</h2>
+          <div class="control">
+            <label for="scale">Ausgabegröße für PNG und JPG</label>
+            <select id="scale">
+              <option value="1">1× · Rastergröße</option>
+              <option value="2">2×</option>
+              <option value="4" selected>4×</option>
+              <option value="8">8×</option>
+              <option value="12">12×</option>
+              <option value="16">16×</option>
+            </select>
+            <output class="export-size" id="export-size" for="resolution scale"></output>
+          </div>
+          <div class="formats" aria-label="Dateiformat">
+            <button type="button" data-format="png" class="primary" disabled>PNG</button>
+            <button type="button" data-format="jpg" disabled>JPG</button>
+            <button type="button" data-format="pdf" title="Als PDF auf einer A4-Seite herunterladen" disabled>PDF</button>
+          </div>
+          <p id="export-status" class="export-status" role="status"></p>
+        </div>
+      </aside>
+    </div>
+    <footer>Bilder werden lokal im Browser verarbeitet.</footer>
+  </main>
+</body>
+</html>
